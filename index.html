@@ -1,13 +1,22 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="es">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="viewport"
+        content="width=device-width,
+        initial-scale=1.0,
+        maximum-scale=1.0,
+        user-scalable=no">
 
   <title>EcoScan AR</title>
 
+  <!-- A-FRAME -->
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+
+  <!-- AR.JS -->
   <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.7/aframe/build/aframe-ar.js"></script>
 
   <style>
@@ -18,6 +27,7 @@
       height: 100%;
       overflow: hidden;
       background: transparent;
+      font-family: Arial, sans-serif;
     }
 
     #mensaje {
@@ -31,12 +41,18 @@
       background: #267A48;
       border-radius: 12px;
       z-index: 9999;
-      font-family: Arial;
+      font-size: 15px;
     }
 
     a-scene {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    canvas {
+      display: block;
     }
   </style>
 </head>
@@ -51,7 +67,7 @@
   embedded
   vr-mode-ui="enabled: false"
   renderer="alpha: true; antialias: true;"
-  arjs="sourceType: webcam; trackingMethod: best; debugUIEnabled: true;">
+  arjs="sourceType: webcam; trackingMethod: best; debugUIEnabled: false;">
 
   <a-marker preset="hiro">
 
@@ -77,11 +93,33 @@
       width="3">
     </a-text>
 
+    <a-text
+      value="CUIDEMOS EL PLANETA"
+      position="-1 0.1 0"
+      color="#267A48"
+      width="3">
+    </a-text>
+
   </a-marker>
 
   <a-entity camera></a-entity>
 
 </a-scene>
+
+<script>
+  window.addEventListener("load", function() {
+    const mensaje = document.getElementById("mensaje");
+
+    const escena = document.querySelector("a-scene");
+
+    if (escena) {
+      escena.addEventListener("loaded", function() {
+        mensaje.innerText =
+          "ECOSCAN - APUNTA AL MARCADOR HIRO";
+      });
+    }
+  });
+</script>
 
 </body>
 </html>
